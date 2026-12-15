@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간이과세자 vs 일반과세자 부가세 비교 계산기</title>
+  <meta name="description" content="연 매출과 매입 비중, 업종별 부가가치율에 따른 간이과세 vs 일반과세 세액 비교" />
+  <style>
+:root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#eff6ff; --ok:#059669; --warn:#dc2626; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:26px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.55rem; letter-spacing:-0.02em; }
+header p { margin:0; color:#cbd5e1; font-size:0.9rem; }
+.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.nav-bar a { text-decoration:none; color:#334155; font-size:0.84rem; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid var(--border); }
+.nav-bar a.active, .nav-bar a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+.container { max-width:960px; margin:0 auto; padding:22px 16px 64px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
+.sticky-kpi { position:sticky; top:8px; z-index:10; background:#eff6ff; border:1px solid #93c5fd; border-radius:12px; padding:14px 16px; margin-bottom:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; box-shadow:0 4px 12px rgba(29,78,216,0.08); }
+.kpi-title { font-size:0.8rem; color:#475569; font-weight:600; }
+.kpi-val { font-size:1.3rem; font-weight:800; color:var(--primary-dark); margin-top:2px; }
+.kpi-val.ok { color:var(--ok); }
+.kpi-val.warn { color:var(--warn); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.field label { display:block; font-size:0.84rem; font-weight:600; margin-bottom:5px; color:#334155; }
+.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; background:#fff; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:0.82rem; color:var(--muted); flex-wrap:wrap; gap:8px; }
+.btn-reset { background:#f1f5f9; border:1px solid #cbd5e1; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.82rem; font-weight:600; color:#334155; }
+.btn-reset:hover { background:#e2e8f0; }
+.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:18px; }
+.guide-box h3 { margin:0 0 8px; font-size:1rem; color:#0f172a; }
+.cat-title { margin:28px 0 12px; font-size:1.12rem; color:#0f172a; border-left:4px solid var(--primary); padding-left:10px; }
+.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:14px; }
+.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; transition:all 0.15s; }
+.hub-item:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,78,216,0.1); }
+.hub-item h3 { margin:0 0 6px; font-size:1.05rem; color:var(--primary-dark); }
+.hub-item p { margin:0; font-size:0.86rem; color:var(--muted); }
+.article h2 { font-size:1.25rem; margin-top:0; }
+.article h3 { font-size:1.05rem; margin-top:20px; color:var(--primary-dark); }
+.cta-link { display:inline-block; margin-top:14px; padding:10px 16px; background:var(--primary); color:#fff; text-decoration:none; border-radius:8px; font-weight:700; font-size:0.9rem; }
+footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px; border-top:1px solid var(--border); background:#fff; }
+</style>
+</head>
+<body>
+  <header><h1>🏢 간이과세 vs 일반과세 비교기</h1><p>내 매입 비율과 매출 규모에서 어떤 과세 유형이 세금을 덜 내는지 비교하세요</p></header>
+  <nav class="nav-bar"><a href="index.html" class="">🏠 전체 보기</a><a href="delivery.html" class="">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="return-margin.html" class="">📦 반품·할인 마진</a><a href="bundle.html" class="">🎁 1+1·묶음 수익</a><a href="scenario.html" class="">⚖️ 가격 비교기</a><a href="wage.html" class="">⏰ 주휴수당</a><a href="vat.html" class="">🧾 예상 부가세</a><a href="tax-compare.html" class="active">🏢 간이 vs 일반</a><a href="settlement.html" class="">💳 정산 대조</a></nav>
+  <main class="container">
+<div class="card">
+  <div class="sticky-kpi">
+    <div><div class="kpi-title">일반과세 연간 부가세</div><div class="kpi-val" id="tc_gen">-</div></div>
+    <div><div class="kpi-title">간이과세 연간 부가세</div><div class="kpi-val ok" id="tc_simp">-</div></div>
+    <div><div class="kpi-title">유리한 과세 유형</div><div class="kpi-val" id="tc_win">-</div></div>
+  </div>
+  <div class="grid">
+    <div class="field"><label>연간 매출액 (VAT 포함, 원)</label><input type="number" id="tc_sales" value="80000000" /></div>
+    <div class="field"><label>증빙 가능 매입액 (VAT 포함, 원)</label><input type="number" id="tc_buy" value="32000000" /></div>
+    <div class="field"><label>업종 부가가치율</label><select id="tc_rate"><option value="0.15" selected>소매업·음식점업 (15%)</option><option value="0.20">제조·숙박업 (20%)</option><option value="0.30">서비스·기타 (30%)</option></select></div>
+  </div>
+  <div class="toolbar"><span>입력값은 브라우저에 자동 저장됩니다.</span><button class="btn-reset" onclick="resetPage('tax_compare')">기본값 초기화</button></div>
+  <div class="guide-box"><h3>비교 핵심</h3><ul><li>간이과세자는 연 공급대가 4,800만 원 미만이면 부가세 납부 면제이며, 이상이어도 업종별 부가가치율(15~30%)×10%만 적용됩니다. <a href="guide-vat.html">가이드 읽기 →</a></li></ul></div>
+</div></main>
+  <footer>기준일 2026-12-15 · 본 사이트의 계산 결과는 참고용이며 입력값은 내 기기에만 저장됩니다.</footer>
+  <script>
+const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");
+function bindStorage(pageKey, calcFn){
+  const inputs=document.querySelectorAll("input, select");
+  const saved=JSON.parse(localStorage.getItem("calc_"+pageKey)||"{}");
+  inputs.forEach(el=>{
+    if(el.id && saved[el.id]!==undefined) el.value=saved[el.id];
+    el.addEventListener("input",()=>{saveAndRun(pageKey,calcFn);});
+    el.addEventListener("change",()=>{saveAndRun(pageKey,calcFn);});
+  });
+  calcFn();
+}
+function saveAndRun(pageKey, calcFn){
+  const data={};
+  document.querySelectorAll("input, select").forEach(el=>{ if(el.id) data[el.id]=el.value; });
+  localStorage.setItem("calc_"+pageKey, JSON.stringify(data));
+  calcFn();
+}
+function resetPage(pageKey){
+  localStorage.removeItem("calc_"+pageKey);
+  location.reload();
+}
+
+function calcTC(){const s=+tc_sales.value||0,b=+tc_buy.value||0,r=+tc_rate.value||0.15;const gen=Math.max(0,(s/11)-(b/11));const simp=s<48000000?0:Math.max(0,(s*r*0.1)-(b/11*0.5));tc_gen.textContent=fmt(gen)+"원";tc_simp.textContent=fmt(simp)+"원";tc_win.textContent=simp<=gen?"간이과세 유리 ("+fmt(gen-simp)+"원 절감)":"일반과세 유리 ("+fmt(simp-gen)+"원 절감)";}bindStorage("tax_compare",calcTC);
+</script>
+</body>
+</html>

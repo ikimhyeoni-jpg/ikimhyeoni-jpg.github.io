@@ -2,69 +2,94 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>배민·쿠팡이츠 배달 마진 & 손익분기점 계산기</title>
-  <meta name="description" content="배달앱 중개수수료, 결제수수료, 배달비를 뺀 실제 순수익과 손익분기 주문수 계산" />
+  <meta name="description" content="배달앱 중개수수료, 결제수수료, 배달비를 뺀 실제 순수익 계산" />
   <style>
 :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#eff6ff; --ok:#059669; --warn:#dc2626; }
 * { box-sizing:border-box; }
-body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 20px; text-align:center; }
-header h1 { margin:0 0 6px; font-size:1.6rem; }
-header p { margin:0; color:#cbd5e1; font-size:0.92rem; }
-.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
-.nav-bar a { text-decoration:none; color:#334155; font-size:0.88rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:26px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.55rem; letter-spacing:-0.02em; }
+header p { margin:0; color:#cbd5e1; font-size:0.9rem; }
+.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 14px; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.nav-bar a { text-decoration:none; color:#334155; font-size:0.84rem; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid var(--border); }
 .nav-bar a.active, .nav-bar a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
-.container { max-width:920px; margin:0 auto; padding:24px 16px 60px; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-.field label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#334155; }
-.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
-.result-box { margin-top:20px; background:var(--accent); border:1px solid #bfdbfe; border-radius:12px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
-.kpi-title { font-size:0.82rem; color:#475569; font-weight:600; }
-.kpi-val { font-size:1.35rem; font-weight:800; color:var(--primary-dark); margin-top:4px; }
+.container { max-width:960px; margin:0 auto; padding:22px 16px 64px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
+.sticky-kpi { position:sticky; top:8px; z-index:10; background:#eff6ff; border:1px solid #93c5fd; border-radius:12px; padding:14px 16px; margin-bottom:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; box-shadow:0 4px 12px rgba(29,78,216,0.08); }
+.kpi-title { font-size:0.8rem; color:#475569; font-weight:600; }
+.kpi-val { font-size:1.3rem; font-weight:800; color:var(--primary-dark); margin-top:2px; }
 .kpi-val.ok { color:var(--ok); }
 .kpi-val.warn { color:var(--warn); }
-.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.field label { display:block; font-size:0.84rem; font-weight:600; margin-bottom:5px; color:#334155; }
+.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; background:#fff; }
+.toolbar { display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:0.82rem; color:var(--muted); flex-wrap:wrap; gap:8px; }
+.btn-reset { background:#f1f5f9; border:1px solid #cbd5e1; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:0.82rem; font-weight:600; color:#334155; }
+.btn-reset:hover { background:#e2e8f0; }
+.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:18px; }
 .guide-box h3 { margin:0 0 8px; font-size:1rem; color:#0f172a; }
-.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px; transition:all 0.15s; }
+.cat-title { margin:28px 0 12px; font-size:1.12rem; color:#0f172a; border-left:4px solid var(--primary); padding-left:10px; }
+.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:14px; }
+.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:12px; padding:18px; transition:all 0.15s; }
 .hub-item:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,78,216,0.1); }
-.hub-item h3 { margin:0 0 8px; font-size:1.12rem; color:var(--primary-dark); }
-.hub-item p { margin:0; font-size:0.88rem; color:var(--muted); }
+.hub-item h3 { margin:0 0 6px; font-size:1.05rem; color:var(--primary-dark); }
+.hub-item p { margin:0; font-size:0.86rem; color:var(--muted); }
+.article h2 { font-size:1.25rem; margin-top:0; }
+.article h3 { font-size:1.05rem; margin-top:20px; color:var(--primary-dark); }
+.cta-link { display:inline-block; margin-top:14px; padding:10px 16px; background:var(--primary); color:#fff; text-decoration:none; border-radius:8px; font-weight:700; font-size:0.9rem; }
 footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px; border-top:1px solid var(--border); background:#fff; }
 </style>
 </head>
 <body>
-  <header><h1>🛵 배달 마진 & 손익분기점 계산기</h1><p>배민·쿠팡이츠·요기요 1건 주문 시 실제 남는 금액을 계산하세요</p></header>
-  <nav class="nav-bar"><a href="index.html" class="">🏠 전체 보기</a><a href="delivery.html" class="active">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="wage.html" class="">⏰ 알바 주휴수당</a><a href="vat.html" class="">🧾 예상 부가세</a><a href="settlement.html" class="">💳 정산 실입금액</a></nav>
+  <header><h1>🛵 배달 마진 & 손익분기점 계산기</h1><p>수수료와 배달비를 뺀 실제 공헌이익과 손익분기 주문수를 확인하세요</p></header>
+  <nav class="nav-bar"><a href="index.html" class="">🏠 전체 보기</a><a href="delivery.html" class="active">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="return-margin.html" class="">📦 반품·할인 마진</a><a href="bundle.html" class="">🎁 1+1·묶음 수익</a><a href="scenario.html" class="">⚖️ 가격 비교기</a><a href="wage.html" class="">⏰ 주휴수당</a><a href="vat.html" class="">🧾 예상 부가세</a><a href="tax-compare.html" class="">🏢 간이 vs 일반</a><a href="settlement.html" class="">💳 정산 대조</a></nav>
   <main class="container">
 <div class="card">
-  <div class="grid">
-    <div class="field"><label>메뉴 판매 가격 (원)</label><input type="number" id="d_price" value="22000" oninput="calcDelivery()" /></div>
-    <div class="field"><label>식재료·포장 원가 (원)</label><input type="number" id="d_cost" value="7500" oninput="calcDelivery()" /></div>
-    <div class="field"><label>중개수수료율 (%)</label><input type="number" step="0.1" id="d_fee" value="7.8" oninput="calcDelivery()" /></div>
-    <div class="field"><label>결제수수료율 (%)</label><input type="number" step="0.1" id="d_pg" value="3.0" oninput="calcDelivery()" /></div>
-    <div class="field"><label>점주 부담 배달비 (원)</label><input type="number" id="d_ship" value="2900" oninput="calcDelivery()" /></div>
-    <div class="field"><label>월 고정비 (임대·관리비 등, 원)</label><input type="number" id="d_fixed" value="3500000" oninput="calcDelivery()" /></div>
-  </div>
-  <div class="result-box">
+  <div class="sticky-kpi">
     <div><div class="kpi-title">건당 세전 공헌이익</div><div class="kpi-val ok" id="d_profit">-</div></div>
     <div><div class="kpi-title">건당 마진율</div><div class="kpi-val" id="d_margin">-</div></div>
     <div><div class="kpi-title">손익분기 월 주문수</div><div class="kpi-val" id="d_bep">-</div></div>
-    <div><div class="kpi-title">앱 수수료+배달비 합계</div><div class="kpi-val warn" id="d_deduct">-</div></div>
+    <div><div class="kpi-title">앱 수수료+배달비</div><div class="kpi-val warn" id="d_deduct">-</div></div>
   </div>
-  <div class="guide-box">
-    <h3>배달앱 마진 계산 시 꼭 확인할 2가지</h3>
-    <ul>
-      <li><b>수수료 부가세 별도 여부:</b> 플랫폼 중개·결제 수수료는 부가세(10%) 별도 청구인 경우가 많아, 7.8% 요율이라면 8.58%로 입력해야 실제 정산서와 일치합니다.</li>
-      <li><b>할인 쿠폰 분담금:</b> 매장 자체 할인이나 리뷰 서비스 비용은 원가 칸에 함께 더해 계산하는 것이 안전합니다.</li>
-    </ul>
+  <div class="grid">
+    <div class="field"><label>메뉴 판매 가격 (원)</label><input type="number" id="d_price" value="22000" /></div>
+    <div class="field"><label>식재료·포장 원가 (원)</label><input type="number" id="d_cost" value="7500" /></div>
+    <div class="field"><label>중개수수료율 (%)</label><input type="number" step="0.1" id="d_fee" value="8.58" /></div>
+    <div class="field"><label>결제수수료율 (%)</label><input type="number" step="0.1" id="d_pg" value="3.3" /></div>
+    <div class="field"><label>점주 부담 배달비 (원)</label><input type="number" id="d_ship" value="2900" /></div>
+    <div class="field"><label>월 고정비 (임대·관리비 등, 원)</label><input type="number" id="d_fixed" value="3500000" /></div>
   </div>
+  <div class="toolbar"><span>입력값은 브라우저에 자동 저장됩니다.</span><button class="btn-reset" onclick="resetPage('delivery')">기본값 초기화</button></div>
+  <div class="guide-box"><h3>계산 공식 &amp; 팁</h3><ul><li>공헌이익 = 판매가 - 원가 - (판매가 × (중개+결제수수료)) - 점주 배달비</li><li>부가세 별도 수수료는 1.1을 곱해(예: 7.8% → 8.58%) 입력하면 정산서와 일치합니다. <a href="guide-delivery.html">자세히 보기 →</a></li></ul></div>
 </div></main>
-  <footer>본 사이트의 계산 결과는 모의 참고용이며, 어떠한 개인정보도 서버에 저장하지 않습니다.</footer>
-  <script>const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");
-function calcDelivery(){const p=+d_price.value||0,c=+d_cost.value||0,f=(+d_fee.value||0)/100,pg=(+d_pg.value||0)/100,s=+d_ship.value||0,fx=+d_fixed.value||0;const deduct=p*(f+pg)+s,profit=p-c-deduct,margin=p>0?profit/p*100:0,bep=profit>0?Math.ceil(fx/profit):"적자";d_profit.textContent=fmt(profit)+"원";d_margin.textContent=margin.toFixed(1)+"%";d_bep.textContent=typeof bep==="number"?fmt(bep)+"건":bep;d_deduct.textContent=fmt(deduct)+"원";}calcDelivery();
+  <footer>기준일 2026-12-15 · 본 사이트의 계산 결과는 참고용이며 입력값은 내 기기에만 저장됩니다.</footer>
+  <script>
+const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");
+function bindStorage(pageKey, calcFn){
+  const inputs=document.querySelectorAll("input, select");
+  const saved=JSON.parse(localStorage.getItem("calc_"+pageKey)||"{}");
+  inputs.forEach(el=>{
+    if(el.id && saved[el.id]!==undefined) el.value=saved[el.id];
+    el.addEventListener("input",()=>{saveAndRun(pageKey,calcFn);});
+    el.addEventListener("change",()=>{saveAndRun(pageKey,calcFn);});
+  });
+  calcFn();
+}
+function saveAndRun(pageKey, calcFn){
+  const data={};
+  document.querySelectorAll("input, select").forEach(el=>{ if(el.id) data[el.id]=el.value; });
+  localStorage.setItem("calc_"+pageKey, JSON.stringify(data));
+  calcFn();
+}
+function resetPage(pageKey){
+  localStorage.removeItem("calc_"+pageKey);
+  location.reload();
+}
+
+function calcDelivery(){const p=+d_price.value||0,c=+d_cost.value||0,f=(+d_fee.value||0)/100,pg=(+d_pg.value||0)/100,s=+d_ship.value||0,fx=+d_fixed.value||0;const deduct=p*(f+pg)+s,profit=p-c-deduct,margin=p>0?profit/p*100:0,bep=profit>0?Math.ceil(fx/profit):"적자";d_profit.textContent=fmt(profit)+"원";d_margin.textContent=margin.toFixed(1)+"%";d_bep.textContent=typeof bep==="number"?fmt(bep)+"건":bep;d_deduct.textContent=fmt(deduct)+"원";}bindStorage("delivery",calcDelivery);
 </script>
 </body>
 </html>
