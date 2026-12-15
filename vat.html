@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인사업자 반기 예상 부가세 계산기</title>
+  <meta name="description" content="일반과세자 반기 매출·매입액 및 카드 매출전표 발행공제를 반영한 예상 부가세 계산" />
+  <style>
+:root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#eff6ff; --ok:#059669; --warn:#dc2626; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.6rem; }
+header p { margin:0; color:#cbd5e1; font-size:0.92rem; }
+.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.nav-bar a { text-decoration:none; color:#334155; font-size:0.88rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
+.nav-bar a.active, .nav-bar a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+.container { max-width:920px; margin:0 auto; padding:24px 16px 60px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.field label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#334155; }
+.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
+.result-box { margin-top:20px; background:var(--accent); border:1px solid #bfdbfe; border-radius:12px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+.kpi-title { font-size:0.82rem; color:#475569; font-weight:600; }
+.kpi-val { font-size:1.35rem; font-weight:800; color:var(--primary-dark); margin-top:4px; }
+.kpi-val.ok { color:var(--ok); }
+.kpi-val.warn { color:var(--warn); }
+.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:20px; }
+.guide-box h3 { margin:0 0 8px; font-size:1rem; color:#0f172a; }
+.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px; transition:all 0.15s; }
+.hub-item:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,78,216,0.1); }
+.hub-item h3 { margin:0 0 8px; font-size:1.12rem; color:var(--primary-dark); }
+.hub-item p { margin:0; font-size:0.88rem; color:var(--muted); }
+footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px; border-top:1px solid var(--border); background:#fff; }
+</style>
+</head>
+<body>
+  <header><h1>🧾 예상 부가세 계산기 (일반과세)</h1><p>반기 매출과 매입 증빙을 입력해 납부할 예상 부가가치세를 미리 준비하세요</p></header>
+  <nav class="nav-bar"><a href="index.html" class="">🏠 전체 보기</a><a href="delivery.html" class="">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="wage.html" class="">⏰ 알바 주휴수당</a><a href="vat.html" class="active">🧾 예상 부가세</a><a href="settlement.html" class="">💳 정산 실입금액</a></nav>
+  <main class="container">
+<div class="card">
+  <div class="grid">
+    <div class="field"><label>반기 총 매출액 (부가세 포함, 원)</label><input type="number" id="v_sales" value="66000000" oninput="calcVat()" /></div>
+    <div class="field"><label>증빙 가능 매입액 (부가세 포함, 원)</label><input type="number" id="v_buy" value="33000000" oninput="calcVat()" /></div>
+    <div class="field"><label>신용카드 매출전표 발행공제</label><select id="v_card" onchange="calcVat()"><option value="0.013" selected>적용 (매출 1.3% 공제 가정)</option><option value="0">미적용</option></select></div>
+  </div>
+  <div class="result-box">
+    <div><div class="kpi-title">매출세액 (10/110)</div><div class="kpi-val" id="v_out">-</div></div>
+    <div><div class="kpi-title">매입세액 (10/110)</div><div class="kpi-val ok" id="v_in">-</div></div>
+    <div><div class="kpi-title">납부 예상 부가세</div><div class="kpi-val warn" id="v_pay">-</div></div>
+  </div>
+  <div class="guide-box">
+    <h3>부가가치세 절세 및 준비 포인트</h3>
+    <ul>
+      <li>인건비나 비사업자 월세 등 세금계산서·현금영수증 증빙이 없는 지출은 매입세액 공제가 되지 않습니다.</li>
+      <li>직전 연도 공급가액 10억 이하 개인사업자는 카드·현금영수증 매출의 1.3%(연 1,000만 원 한도) 세액공제를 적용받을 수 있습니다.</li>
+    </ul>
+  </div>
+</div></main>
+  <footer>본 사이트의 계산 결과는 모의 참고용이며, 어떠한 개인정보도 서버에 저장하지 않습니다.</footer>
+  <script>const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");
+function calcVat(){const sales=+v_sales.value||0,buy=+v_buy.value||0,cr=+v_card.value||0;const outV=sales/11,inV=buy/11,cc=Math.min(sales*cr,5000000),pay=Math.max(0,outV-inV-cc);v_out.textContent=fmt(outV)+"원";v_in.textContent=fmt(inV)+"원";v_pay.textContent=fmt(pay)+"원";}calcVat();
+</script>
+</body>
+</html>

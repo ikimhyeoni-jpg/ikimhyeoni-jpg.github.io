@@ -3,345 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>셀러·생활 틈새 계산기 허브 | 배달마진·ROAS·주휴수당·관부가세·태양광</title>
-  <meta name="description" content="배민·쿠팡이츠 배달 마진 계산기, 스마트스토어 손익분기 ROAS, 2026 최저시급 주휴수당, 해외직구 관부가세, 태양광 발전 수익, 도배·타일 소요량을 무료로 바로 계산하세요." />
-  <meta property="og:title" content="셀러·생활 틈새 계산기 허브" />
-  <meta property="og:description" content="설치·로그인 없이 바로 쓰는 6종 실무·생활 틈새 계산기" />
+  <title>사장님·셀러 실무 계산기 허브 | 배달마진·판매가역산·ROAS·주휴수당·부가세</title>
+  <meta name="description" content="자영업자와 온라인 셀러를 위한 6종 무료 실무 계산기 허브" />
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --accent: #eff6ff;
-      --ok: #059669;
-      --warn: #dc2626;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 28px 20px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 8px; font-size: 1.65rem; }
-    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 60px;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      padding: 12px 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      transition: all 0.15s;
-    }
-    .tab-btn:hover { border-color: var(--primary); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37,99,235,0.22);
-    }
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 20px;
-      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
-    }
-    .panel.active { display: block; }
-    .panel h2 { margin: 0 0 6px; font-size: 1.3rem; }
-    .panel .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-    }
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .result-box {
-      margin-top: 22px;
-      background: var(--accent);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-    }
-    .kpi-title { font-size: 0.82rem; color: #475569; font-weight: 600; }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
-    .kpi-val.ok { color: var(--ok); }
-    .kpi-val.warn { color: var(--warn); }
-    .guide {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: #475569;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      padding: 24px 16px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-  </style>
+:root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#eff6ff; --ok:#059669; --warn:#dc2626; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.6rem; }
+header p { margin:0; color:#cbd5e1; font-size:0.92rem; }
+.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.nav-bar a { text-decoration:none; color:#334155; font-size:0.88rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
+.nav-bar a.active, .nav-bar a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+.container { max-width:920px; margin:0 auto; padding:24px 16px 60px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.field label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#334155; }
+.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
+.result-box { margin-top:20px; background:var(--accent); border:1px solid #bfdbfe; border-radius:12px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+.kpi-title { font-size:0.82rem; color:#475569; font-weight:600; }
+.kpi-val { font-size:1.35rem; font-weight:800; color:var(--primary-dark); margin-top:4px; }
+.kpi-val.ok { color:var(--ok); }
+.kpi-val.warn { color:var(--warn); }
+.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:20px; }
+.guide-box h3 { margin:0 0 8px; font-size:1rem; color:#0f172a; }
+.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px; transition:all 0.15s; }
+.hub-item:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,78,216,0.1); }
+.hub-item h3 { margin:0 0 8px; font-size:1.12rem; color:var(--primary-dark); }
+.hub-item p { margin:0; font-size:0.88rem; color:var(--muted); }
+footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px; border-top:1px solid var(--border); background:#fff; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>🛠️ 셀러 · 생활 틈새 계산기 허브</h1>
-    <p>로그인·설치 없이 바로 쓰는 실무·자영업·생활 무료 계산 도구</p>
-  </header>
-
+  <header><h1>💼 사장님 · 셀러 실무 계산기 허브</h1><p>필요한 계산기를 선택해 바로 손익과 정산을 확인하세요</p></header>
+  <nav class="nav-bar"><a href="index.html" class="active">🏠 전체 보기</a><a href="delivery.html" class="">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="wage.html" class="">⏰ 알바 주휴수당</a><a href="vat.html" class="">🧾 예상 부가세</a><a href="settlement.html" class="">💳 정산 실입금액</a></nav>
   <main class="container">
-    <nav class="tabs" aria-label="계산기 선택">
-      <button class="tab-btn active" onclick="openTab(0, this)">🛵 배달 마진 계산기</button>
-      <button class="tab-btn" onclick="openTab(1, this)">📈 광고 ROAS 계산기</button>
-      <button class="tab-btn" onclick="openTab(2, this)">⏰ 2026 주휴수당</button>
-      <button class="tab-btn" onclick="openTab(3, this)">✈️ 직구 관부가세</button>
-      <button class="tab-btn" onclick="openTab(4, this)">☀️ 태양광 수익</button>
-      <button class="tab-btn" onclick="openTab(5, this)">🧱 도배·타일 소요량</button>
-    </nav>
-
-    <!-- 1. 배달 마진 계산기 -->
-    <section class="panel active" id="tab-0">
-      <h2>🛵 배민 · 쿠팡이츠 배달 마진 &amp; 손익분기점 계산기</h2>
-      <p class="sub">메뉴 1건 판매 시 중개·결제 수수료, 점주 부담 배달비, 원가, 부가세를 뺀 실제 순수익을 계산합니다.</p>
-      <div class="grid">
-        <div class="field"><label>판매 가격 (원)</label><input type="number" id="d_price" value="22000" oninput="calcDelivery()" /></div>
-        <div class="field"><label>식재료·포장 원가 (원)</label><input type="number" id="d_cost" value="7500" oninput="calcDelivery()" /></div>
-        <div class="field"><label>플랫폼 중개수수료 (%)</label><input type="number" step="0.1" id="d_fee" value="7.8" oninput="calcDelivery()" /></div>
-        <div class="field"><label>결제수수료 (%)</label><input type="number" step="0.1" id="d_pg" value="3.0" oninput="calcDelivery()" /></div>
-        <div class="field"><label>점주 부담 배달비 (원)</label><input type="number" id="d_ship" value="2900" oninput="calcDelivery()" /></div>
-        <div class="field"><label>월 고정비 (임대·인건비 등, 원)</label><input type="number" id="d_fixed" value="3500000" oninput="calcDelivery()" /></div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">건당 세전 공헌이익</div><div class="kpi-val ok" id="d_profit">-</div></div>
-        <div><div class="kpi-title">건당 마진율</div><div class="kpi-val" id="d_margin">-</div></div>
-        <div><div class="kpi-title">손익분기 월 주문수</div><div class="kpi-val" id="d_bep">-</div></div>
-        <div><div class="kpi-title">배달앱 수수료+배달비</div><div class="kpi-val warn" id="d_deduct">-</div></div>
-      </div>
-      <div class="guide">※ 수수료는 부가세(10%) 별도 약정인 경우 실효율(예: 7.8% × 1.1 = 8.58%)을 입력하면 더 정확합니다.</div>
-    </section>
-
-    <!-- 2. 광고 ROAS 계산기 -->
-    <section class="panel" id="tab-1">
-      <h2>📈 스마트스토어 · 쿠팡 광고 손익분기 ROAS 계산기</h2>
-      <p class="sub">내 상품 마진 기준으로 적자가 나지 않는 최소 광고수익률(BEP ROAS)과 최대 클릭당 비용(CPC)을 확인하세요.</p>
-      <div class="grid">
-        <div class="field"><label>상품 판매가 (원)</label><input type="number" id="r_price" value="39000" oninput="calcRoas()" /></div>
-        <div class="field"><label>상품 매입원가+포장 (원)</label><input type="number" id="r_cost" value="15000" oninput="calcRoas()" /></div>
-        <div class="field"><label>마켓 수수료 합계 (%)</label><input type="number" step="0.1" id="r_fee" value="10.8" oninput="calcRoas()" /></div>
-        <div class="field"><label>예상 구매전환율 (%)</label><input type="number" step="0.1" id="r_cvr" value="3.5" oninput="calcRoas()" /></div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">광고 전 개당 마진</div><div class="kpi-val ok" id="r_unit">-</div></div>
-        <div><div class="kpi-title">손익분기 ROAS</div><div class="kpi-val" id="r_bep">-</div></div>
-        <div><div class="kpi-title">적자 안 나는 최대 CPC</div><div class="kpi-val" id="r_cpc">-</div></div>
-      </div>
-      <div class="guide">※ 현재 광고 ROAS가 위 '손익분기 ROAS'보다 낮으면 팔수록 손해인 구조입니다.</div>
-    </section>
-
-    <!-- 3. 2026 주휴수당 계산기 -->
-    <section class="panel" id="tab-2">
-      <h2>⏰ 2026년 최저시급(10,320원) 주휴수당 · 실수령 계산기</h2>
-      <p class="sub">주 15시간 이상 근무 시 발생하는 주휴수당과 4대보험·3.3% 공제 후 월 예상 실수령액을 계산합니다.</p>
-      <div class="grid">
-        <div class="field"><label>시급 (2026 최저 10,320원)</label><input type="number" id="w_wage" value="10320" oninput="calcWage()" /></div>
-        <div class="field"><label>1주 소정근로시간 (시간)</label><input type="number" step="0.5" id="w_hours" value="20" oninput="calcWage()" /></div>
-        <div class="field"><label>세금 공제 방식</label>
-          <select id="w_tax" onchange="calcWage()">
-            <option value="0">공제 없음 (세전)</option>
-            <option value="0.033" selected>프리랜서 3.3%</option>
-            <option value="0.094">4대보험 약 9.4%</option>
-          </select>
-        </div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">주당 주휴수당</div><div class="kpi-val ok" id="w_juhyu">-</div></div>
-        <div><div class="kpi-title">주급 (주휴 포함)</div><div class="kpi-val" id="w_week">-</div></div>
-        <div><div class="kpi-title">월 환산 예상 실수령</div><div class="kpi-val" id="w_month">-</div></div>
-      </div>
-      <div class="guide">※ 월 환산은 4.345주 기준이며, 주 15시간 미만은 주휴수당이 발생하지 않습니다.</div>
-    </section>
-
-    <!-- 4. 해외직구 관부가세 계산기 -->
-    <section class="panel" id="tab-3">
-      <h2>✈️ 해외직구 관부가세 · 면세 한도 판정기</h2>
-      <p class="sub">미국(목록통관 $200)과 그 외 국가($150) 면세 초과 시 예상 관세·부가세를 계산합니다.</p>
-      <div class="grid">
-        <div class="field"><label>물품 가격 (USD $)</label><input type="number" id="c_usd" value="180" oninput="calcCustom()" /></div>
-        <div class="field"><label>적용 환율 (원/$)</label><input type="number" id="c_fx" value="1380" oninput="calcCustom()" /></div>
-        <div class="field"><label>발송 국가</label>
-          <select id="c_origin" onchange="calcCustom()">
-            <option value="200">미국 목록통관 ($200 이하 면세)</option>
-            <option value="150">그 외 국가 / 일반통관 ($150 이하 면세)</option>
-          </select>
-        </div>
-        <div class="field"><label>품목 관세율 (%)</label><input type="number" step="1" id="c_rate" value="8" oninput="calcCustom()" /></div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">면세 판정</div><div class="kpi-val" id="c_status">-</div></div>
-        <div><div class="kpi-title">예상 관세 + 부가세</div><div class="kpi-val warn" id="c_tax">-</div></div>
-        <div><div class="kpi-title">총 예상 비용 (원)</div><div class="kpi-val" id="c_total">-</div></div>
-      </div>
-      <div class="guide">※ 면세 한도 초과 시 물품가+선편요금 합산 과세가격 기준으로 관세(보통 8~13%) 및 부가세(10%)가 부과됩니다.</div>
-    </section>
-
-    <!-- 5. 태양광 수익 계산기 -->
-    <section class="panel" id="tab-4">
-      <h2>☀️ 태양광 발전량 · SMP/REC 예상 수익 계산기</h2>
-      <p class="sub">설치 용량(kW)과 일평균 발전시간, SMP·REC 단가를 바탕으로 월간·연간 예상 발전 매출을 추정합니다.</p>
-      <div class="grid">
-        <div class="field"><label>설치 용량 (kW)</label><input type="number" id="s_kw" value="100" oninput="calcSolar()" /></div>
-        <div class="field"><label>일평균 발전시간 (시간)</label><input type="number" step="0.1" id="s_hr" value="3.6" oninput="calcSolar()" /></div>
-        <div class="field"><label>SMP 단가 (원/kWh)</label><input type="number" id="s_smp" value="125" oninput="calcSolar()" /></div>
-        <div class="field"><label>REC 단가 (원/1REC)</label><input type="number" id="s_rec" value="72000" oninput="calcSolar()" /></div>
-        <div class="field"><label>REC 가중치</label><input type="number" step="0.1" id="s_wt" value="1.5" oninput="calcSolar()" /></div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">월 예상 발전량</div><div class="kpi-val" id="s_kwh">-</div></div>
-        <div><div class="kpi-title">월 예상 수익 (SMP+REC)</div><div class="kpi-val ok" id="s_mon">-</div></div>
-        <div><div class="kpi-title">연간 예상 수익</div><div class="kpi-val" id="s_yr">-</div></div>
-      </div>
-      <div class="guide">※ 실제 수익은 일조량, 계통한계가격(SMP) 변동, 출력제어, 유지관리비에 따라 달라집니다.</div>
-    </section>
-
-    <!-- 6. 도배·타일 소요량 계산기 -->
-    <section class="panel" id="tab-5">
-      <h2>🧱 인테리어 도배 · 타일 소요량 계산기</h2>
-      <p class="sub">방·거실 면적(평 또는 ㎡)을 입력하면 로스율(10%)을 반영한 필요 자재 수량을 계산합니다.</p>
-      <div class="grid">
-        <div class="field"><label>시공 면적 (평)</label><input type="number" step="0.5" id="i_py" value="24" oninput="calcInt()" /></div>
-        <div class="field"><label>로스율 (%)</label><input type="number" id="i_loss" value="10" oninput="calcInt()" /></div>
-      </div>
-      <div class="result-box">
-        <div><div class="kpi-title">전용 면적 (㎡)</div><div class="kpi-val" id="i_sqm">-</div></div>
-        <div><div class="kpi-title">실크벽지 필요 롤수 (5평/롤)</div><div class="kpi-val ok" id="i_wall">-</div></div>
-        <div><div class="kpi-title">600각 타일 필요 장수</div><div class="kpi-val" id="i_tile">-</div></div>
-      </div>
-      <div class="guide">※ 벽지 도배는 벽체 면적(바닥 면적의 약 2.5배 기준)과 창호·패턴 로스에 따라 현장 실측이 필요합니다.</div>
-    </section>
-  </main>
-
-  <footer>
-    본 사이트의 모든 계산 결과는 입력값 기반 모의 참고용이며, 어떠한 개인정보도 서버에 저장하지 않습니다.
-  </footer>
-
-  <script>
-    const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
-    function openTab(idx, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + idx).classList.add("active");
-    }
-    function calcDelivery() {
-      const p = +d_price.value || 0, c = +d_cost.value || 0, f = (+d_fee.value || 0)/100, pg = (+d_pg.value || 0)/100, s = +d_ship.value || 0, fx = +d_fixed.value || 0;
-      const deduct = p * (f + pg) + s;
-      const profit = p - c - deduct;
-      const margin = p > 0 ? (profit / p * 100) : 0;
-      const bep = profit > 0 ? Math.ceil(fx / profit) : "적자";
-      d_profit.textContent = fmt(profit) + "원";
-      d_margin.textContent = margin.toFixed(1) + "%";
-      d_bep.textContent = typeof bep === "number" ? fmt(bep) + "건" : bep;
-      d_deduct.textContent = fmt(deduct) + "원";
-    }
-    function calcRoas() {
-      const p = +r_price.value || 0, c = +r_cost.value || 0, f = (+r_fee.value || 0)/100, cvr = (+r_cvr.value || 0)/100;
-      const unit = p * (1 - f) - c;
-      const bep = unit > 0 ? (p / unit * 100) : 0;
-      const cpc = unit > 0 ? unit * cvr : 0;
-      r_unit.textContent = fmt(unit) + "원";
-      r_bep.textContent = bep > 0 ? bep.toFixed(0) + "%" : "불가";
-      r_cpc.textContent = fmt(cpc) + "원";
-    }
-    function calcWage() {
-      const w = +w_wage.value || 0, h = +w_hours.value || 0, t = +w_tax.value || 0;
-      const juhyu = h >= 15 ? (Math.min(h, 40) / 40) * 8 * w : 0;
-      const week = h * w + juhyu;
-      const mon = week * 4.345 * (1 - t);
-      w_juhyu.textContent = fmt(juhyu) + "원";
-      w_week.textContent = fmt(week) + "원";
-      w_month.textContent = fmt(mon) + "원";
-    }
-    function calcCustom() {
-      const usd = +c_usd.value || 0, fx = +c_fx.value || 0, limit = +c_origin.value || 150, rate = (+c_rate.value || 0)/100;
-      const base = usd * fx;
-      if (usd <= limit) {
-        c_status.textContent = "면세 대상";
-        c_status.className = "kpi-val ok";
-        c_tax.textContent = "0원";
-        c_total.textContent = fmt(base) + "원";
-      } else {
-        c_status.textContent = "과세 대상";
-        c_status.className = "kpi-val warn";
-        const duty = base * rate;
-        const vat = (base + duty) * 0.1;
-        const tax = duty + vat;
-        c_tax.textContent = fmt(tax) + "원";
-        c_total.textContent = fmt(base + tax) + "원";
-      }
-    }
-    function calcSolar() {
-      const kw = +s_kw.value || 0, hr = +s_hr.value || 0, smp = +s_smp.value || 0, rec = +s_rec.value || 0, wt = +s_wt.value || 1;
-      const monKwh = kw * hr * 30.4;
-      const smpRev = monKwh * smp;
-      const recRev = (monKwh / 1000) * wt * rec;
-      const mon = smpRev + recRev;
-      s_kwh.textContent = fmt(monKwh) + " kWh";
-      s_mon.textContent = fmt(mon) + "원";
-      s_yr.textContent = fmt(mon * 12) + "원";
-    }
-    function calcInt() {
-      const py = +i_py.value || 0, loss = 1 + ((+i_loss.value || 0)/100);
-      const sqm = py * 3.3058;
-      const wallRolls = Math.ceil((py * 2.5 / 5) * loss);
-      const tiles = Math.ceil((sqm / 0.36) * loss);
-      i_sqm.textContent = sqm.toFixed(1) + " ㎡";
-      i_wall.textContent = fmt(wallRolls) + "롤";
-      i_tile.textContent = fmt(tiles) + "장";
-    }
-    calcDelivery(); calcRoas(); calcWage(); calcCustom(); calcSolar(); calcInt();
-  </script>
+<div class="hub-grid">
+  <a class="hub-item" href="delivery.html"><h3>🛵 배민·쿠팡이츠 배달 마진 계산기</h3><p>중개·결제수수료, 배달비, 식재료 원가를 뺀 건당 공헌이익과 월 손익분기 주문수를 계산합니다.</p></a>
+  <a class="hub-item" href="pricing.html"><h3>🏷️ 스마트스토어·쿠팡 판매가 역산기</h3><p>목표 순마진율(%)을 지키기 위해 최소 얼마에 팔아야 하는지 자동으로 역산합니다.</p></a>
+  <a class="hub-item" href="roas.html"><h3>📈 광고 손익분기 ROAS · 최대 CPC 계산기</h3><p>적자가 나지 않는 최소 광고수익률(BEP ROAS)과 허용 가능한 클릭당 비용을 확인합니다.</p></a>
+  <a class="hub-item" href="wage.html"><h3>⏰ 2026 최저시급 알바 주휴수당 계산기</h3><p>2026년 최저시급 10,320원 기준 주휴수당, 3.3%·4대보험 공제 후 실수령액을 계산합니다.</p></a>
+  <a class="hub-item" href="vat.html"><h3>🧾 개인사업자 반기 예상 부가세 계산기</h3><p>일반과세 매출·매입액과 신용카드 매출전표 발행공제를 반영해 납부 예상 부가세를 추정합니다.</p></a>
+  <a class="hub-item" href="settlement.html"><h3>💳 카드·오픈마켓 정산 실입금액 확인기</h3><p>총 매출에서 수수료(VAT 별도/포함)와 광고·반품비를 뺀 통장 실입금액을 대조합니다.</p></a>
+</div>
+<div class="card" style="margin-top:24px;">
+  <h2>💼 사장님·온라인 셀러를 위한 무료 실무 계산기 모음</h2>
+  <p>매장 운영과 온라인 판매에서는 수수료 1~2% 차이나 부가세 별도 약정 하나가 실제 순이익을 크게 바꿉니다. 위 6가지 전용 계산기는 별도 로그인이나 엑셀 설치 없이 모바일과 PC에서 즉시 정산 구조와 손익분기점을 점검할 수 있도록 제작되었습니다.</p>
+</div>
+</main>
+  <footer>본 사이트의 계산 결과는 모의 참고용이며, 어떠한 개인정보도 서버에 저장하지 않습니다.</footer>
+  <script>const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");</script>
 </body>
 </html>

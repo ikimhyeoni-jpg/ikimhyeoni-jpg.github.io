@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 최저시급(10,320원) 알바 주휴수당·실수령 계산기</title>
+  <meta name="description" content="2026년 최저시급 10,320원 기준 주휴수당, 3.3% 및 4대보험 공제 후 월 실수령액 계산" />
+  <style>
+:root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --primary:#1d4ed8; --primary-dark:#1e3a8a; --accent:#eff6ff; --ok:#059669; --warn:#dc2626; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:28px 20px; text-align:center; }
+header h1 { margin:0 0 6px; font-size:1.6rem; }
+header p { margin:0; color:#cbd5e1; font-size:0.92rem; }
+.nav-bar { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.nav-bar a { text-decoration:none; color:#334155; font-size:0.88rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
+.nav-bar a.active, .nav-bar a:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+.container { max-width:920px; margin:0 auto; padding:24px 16px 60px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 20px; box-shadow:0 2px 10px rgba(15,23,42,0.04); margin-bottom:20px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.field label { display:block; font-size:0.85rem; font-weight:600; margin-bottom:6px; color:#334155; }
+.field input, .field select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.95rem; }
+.result-box { margin-top:20px; background:var(--accent); border:1px solid #bfdbfe; border-radius:12px; padding:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+.kpi-title { font-size:0.82rem; color:#475569; font-weight:600; }
+.kpi-val { font-size:1.35rem; font-weight:800; color:var(--primary-dark); margin-top:4px; }
+.kpi-val.ok { color:var(--ok); }
+.kpi-val.warn { color:var(--warn); }
+.guide-box { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; font-size:0.9rem; color:#334155; margin-top:20px; }
+.guide-box h3 { margin:0 0 8px; font-size:1rem; color:#0f172a; }
+.hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.hub-item { display:block; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--border); border-radius:14px; padding:20px; transition:all 0.15s; }
+.hub-item:hover { border-color:var(--primary); transform:translateY(-2px); box-shadow:0 6px 16px rgba(29,78,216,0.1); }
+.hub-item h3 { margin:0 0 8px; font-size:1.12rem; color:var(--primary-dark); }
+.hub-item p { margin:0; font-size:0.88rem; color:var(--muted); }
+footer { text-align:center; color:var(--muted); font-size:0.82rem; padding:24px 16px; border-top:1px solid var(--border); background:#fff; }
+</style>
+</head>
+<body>
+  <header><h1>⏰ 2026 알바 주휴수당 계산기</h1><p>2026년 최저시급 10,320원 기준으로 주급과 월 인건비를 간편하게 계산하세요</p></header>
+  <nav class="nav-bar"><a href="index.html" class="">🏠 전체 보기</a><a href="delivery.html" class="">🛵 배달 마진</a><a href="pricing.html" class="">🏷️ 판매가 역산</a><a href="roas.html" class="">📈 광고 ROAS</a><a href="wage.html" class="active">⏰ 알바 주휴수당</a><a href="vat.html" class="">🧾 예상 부가세</a><a href="settlement.html" class="">💳 정산 실입금액</a></nav>
+  <main class="container">
+<div class="card">
+  <div class="grid">
+    <div class="field"><label>시급 (2026 최저 10,320원)</label><input type="number" id="w_wage" value="10320" oninput="calcWage()" /></div>
+    <div class="field"><label>1주 소정근로시간 (시간)</label><input type="number" step="0.5" id="w_hours" value="20" oninput="calcWage()" /></div>
+    <div class="field"><label>세금 공제 방식</label><select id="w_tax" onchange="calcWage()"><option value="0">공제 없음 (세전)</option><option value="0.033" selected>프리랜서 3.3%</option><option value="0.094">4대보험 약 9.4%</option></select></div>
+  </div>
+  <div class="result-box">
+    <div><div class="kpi-title">주당 주휴수당</div><div class="kpi-val ok" id="w_juhyu">-</div></div>
+    <div><div class="kpi-title">주급 (주휴 포함)</div><div class="kpi-val" id="w_week">-</div></div>
+    <div><div class="kpi-title">월 환산 예상 실수령</div><div class="kpi-val" id="w_month">-</div></div>
+  </div>
+  <div class="guide-box">
+    <h3>주휴수당 지급 조건 정리</h3>
+    <ul>
+      <li>1주 소정근로시간이 15시간 이상이고 소정근로일을 개근하면 주휴수당이 발생합니다.</li>
+      <li>주 40시간을 초과 근무하더라도 법정 주휴수당 산정 시간은 최대 8시간으로 제한됩니다.</li>
+    </ul>
+  </div>
+</div></main>
+  <footer>본 사이트의 계산 결과는 모의 참고용이며, 어떠한 개인정보도 서버에 저장하지 않습니다.</footer>
+  <script>const fmt=(n)=>Math.round(n).toLocaleString("ko-KR");
+function calcWage(){const w=+w_wage.value||0,h=+w_hours.value||0,t=+w_tax.value||0;const juhyu=h>=15?(Math.min(h,40)/40)*8*w:0,week=h*w+juhyu,mon=week*4.345*(1-t);w_juhyu.textContent=fmt(juhyu)+"원";w_week.textContent=fmt(week)+"원";w_month.textContent=fmt(mon)+"원";}calcWage();
+</script>
+</body>
+</html>
